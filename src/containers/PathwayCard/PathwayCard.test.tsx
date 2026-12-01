@@ -2,8 +2,13 @@ import { render, screen } from '@testing-library/react';
 import { IntlProvider } from '@openedx/frontend-base';
 
 import { CategoryBadge } from '@src/components/CategoryBadge';
+import { useIsCollapsed } from '@src/containers/CourseCard/hooks';
 import { PathwayData } from '@src/hooks/usePathwayData';
 import { PathwayCard } from '.';
+
+jest.mock('@src/containers/CourseCard/hooks', () => ({
+  useIsCollapsed: jest.fn(() => false),
+}));
 
 jest.mock('@src/components/CategoryBadge', () => ({
   CategoryBadge: jest.fn(() => <div>CategoryBadge</div>),
@@ -70,5 +75,16 @@ describe('PathwayCard', () => {
       },
       expect.anything(),
     );
+  });
+
+  it('uses a horizontal card on wide viewports', () => {
+    const { container } = renderComponent();
+    expect(container.querySelector('.pgn__card')).toHaveClass('horizontal');
+  });
+
+  it('uses a vertical card on narrow viewports', () => {
+    (useIsCollapsed as jest.Mock).mockReturnValue(true);
+    const { container } = renderComponent();
+    expect(container.querySelector('.pgn__card')).not.toHaveClass('horizontal');
   });
 });
