@@ -54,15 +54,3 @@
   text-align: right;
   align-self: center;
 }
-
-@media (--pgn-size-breakpoint-max-width-md) {
-  .course-list-heading-container {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-  }
-
-  .course-filter-controls-container {
-    text-align: left;
-    align-self: flex-start;
-  }
-}
