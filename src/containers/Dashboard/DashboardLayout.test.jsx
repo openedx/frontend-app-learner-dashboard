@@ -42,6 +42,7 @@ describe('DashboardLayout', () => {
       const sidebarCol = mainCol.nextSibling;
       expect(mainCol).toHaveClass('main-column');
       expect(sidebarCol).toHaveClass('sidebar-column');
+      expect(mainCol.parentElement).toHaveClass('dashboard-row');
     });
     it('displays children in first column', () => {
       const mainChildren = screen.getByText('test children');
@@ -60,7 +61,7 @@ describe('DashboardLayout', () => {
   const testSidebarLayout = ({ isCollapsed }) => {
     it('displays withSidebar width for the main column', () => {
       const mainCol = screen.getByText('test children').parentElement;
-      expect(mainCol).toHaveClass('col-xl-8', 'with-sidebar');
+      expect(mainCol).toHaveClass('col-xl-8');
       const sidebarCol = mainCol.nextSibling;
       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
     });
@@ -69,7 +70,6 @@ describe('DashboardLayout', () => {
     it('displays noSidebar width for the main column', () => {
       const mainCol = screen.getByText('test children').parentElement;
       expect(mainCol).toHaveClass('col-xl-12');
-      expect(mainCol).not.toHaveClass('with-sidebar');
       const sidebarCol = mainCol.nextSibling;
       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
     });

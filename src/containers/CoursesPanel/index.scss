@@ -5,9 +5,8 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  z-index: 2;
-  background-color: var(--pgn-color-white);
-  padding: var(--pgn-spacing-spacer-2) 0;
+  z-index: var(--pgn-elevation-zindex-sticky);
+  background-color: var(--pgn-color-body-bg);
 
   // While stuck, the divider and shadow span the whole viewport instead of
   // only the main column. Paragon puts the shadow on the element itself, so
@@ -23,7 +22,7 @@
       left: -100vmax;
       right: -100vmax;
       z-index: -1;
-      background-color: var(--pgn-color-white);
+      background-color: var(--pgn-color-body-bg);
       border-bottom: var(--pgn-size-border-width) solid var(--pgn-color-border);
       box-shadow: var(--pgn-elevation-sticky-shadow-bottom);
     }
@@ -32,12 +31,12 @@
 
 @media (--pgn-size-breakpoint-min-width-xl) {
   // Next to the sidebar, the stuck heading grows over it so that Refine lines
-  // up with the sidebar's right edge. The sidebar column is half as wide as
-  // the main column, measured with their paddings.
-  .main-column.with-sidebar .course-list-heading-container.pgn__sticky-shadow {
+  // up with the sidebar's right edge: the row's width (100cqi, see
+  // .dashboard-row), less the two paddings.
+  .main-column .course-list-heading-container.pgn__sticky-shadow {
     width: calc(
-      150%
-      + 2 * var(--dashboard-main-column-padding-x)
+      100cqi
+      - var(--dashboard-main-column-padding-x)
       - var(--dashboard-sidebar-column-padding-end)
     );
   }

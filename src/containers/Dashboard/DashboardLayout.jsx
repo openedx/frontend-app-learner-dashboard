@@ -36,8 +36,8 @@ export const DashboardLayout = ({ children }) => {
 
   return (
     <Container fluid size="xl">
-      <Row>
-        <Col {...mainColumnProps} className={['main-column', sidebarShowing && 'with-sidebar']}>
+      <Row className="dashboard-row">
+        <Col {...mainColumnProps} className="main-column">
           {children}
         </Col>
         <Col {...columnConfig.sidebar} className={['sidebar-column', !isCollapsed && 'not-collapsed']}>

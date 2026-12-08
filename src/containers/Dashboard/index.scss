@@ -12,6 +12,14 @@
   --dashboard-sidebar-column-padding-end: var(--pgn-spacing-spacer-3);
 }
 
+@media (--pgn-size-breakpoint-min-width-xl) {
+  // The row that holds both columns is a query container, so 100cqi is its
+  // width. CoursesPanel uses it to line the stuck heading up with the sidebar.
+  .dashboard-row {
+    container-type: inline-size;
+  }
+}
+
 .main-column {
   padding: 0 var(--dashboard-main-column-padding-x);
 }
