@@ -59,7 +59,7 @@ export const CoursesPanel = () => {
   return (
     <div className="course-list-container">
       <Sticky className="course-list-heading-container mb-3 py-2">
-        <Stack direction='horizontal' className='h3 text-gray-700' gap={2}>
+        <Stack direction='horizontal' gap={2}>
           <Icon src={ImportContacts} className='text-gray-300' />
           <h3 className='mb-0 text-gray-700'>
             <FormattedMessage {...messages.coursesTitle} />
