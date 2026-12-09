@@ -24,7 +24,7 @@ export const columnConfig = {
   },
 };
 
-export const DashboardLayout = ({ children }) => {
+export const DashboardLayout = ({ title, children }) => {
   const {
     isCollapsed,
     sidebarShowing,
@@ -36,6 +36,14 @@ export const DashboardLayout = ({ children }) => {
 
   return (
     <Container fluid size="xl">
+      {title && (
+        // Above both columns, so that the sidebar lines up with the top of the main column
+        <Row>
+          <Col xs={12} className="main-column">
+            {title}
+          </Col>
+        </Row>
+      )}
       <Row className="dashboard-row">
         <Col {...mainColumnProps} className="main-column">
           {children}
@@ -48,6 +56,7 @@ export const DashboardLayout = ({ children }) => {
   );
 };
 DashboardLayout.propTypes = {
+  title: PropTypes.node,
   children: PropTypes.node.isRequired,
 };
 

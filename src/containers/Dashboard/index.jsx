@@ -36,10 +36,13 @@ export const Dashboard = () => {
             {isPending
               ? (<LoadingView />)
               : (
-                <DashboardLayout>
-                  <h2 className="dashboard-title">
-                    <FormattedMessage {...messages.dashboardTitle} />
-                  </h2>
+                <DashboardLayout
+                  title={(
+                    <h2 className="dashboard-title">
+                      <FormattedMessage {...messages.dashboardTitle} />
+                    </h2>
+                  )}
+                >
                   <CoursesPanel />
                 </DashboardLayout>
               )}

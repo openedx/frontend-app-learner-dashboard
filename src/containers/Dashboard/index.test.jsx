@@ -24,7 +24,7 @@ jest.mock('../../slots/DashboardModalSlot', () => jest.fn(() => <div>DashboardMo
 jest.mock('@src/containers/CoursesPanel', () => jest.fn(() => <div>CoursesPanel</div>));
 jest.mock('./LoadingView', () => jest.fn(() => <div>LoadingView</div>));
 jest.mock('@src/containers/SelectSessionModal', () => jest.fn(() => <div>SelectSessionModal</div>));
-jest.mock('./DashboardLayout', () => jest.fn(({ children }) => <div>DashboardLayout{children}</div>));
+jest.mock('./DashboardLayout', () => jest.fn(({ title, children }) => <div>DashboardLayout{title}{children}</div>));
 
 const pageTitle = 'test-page-title';
 
