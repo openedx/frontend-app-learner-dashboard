@@ -54,7 +54,7 @@ const messages = defineMessages({
   explore: {
     id: 'learnerVariantDashboard.explore',
     defaultMessage: 'Explore',
-    description: 'Header link for switching to discover page.',
+    description: 'Header link for switching to the explore page.',
   },
   logoAltText: {
     id: 'learnerVariantDashboard.logoAltText',
