@@ -20,7 +20,7 @@ export const CourseCardTitle = ({ cardId }) => {
   );
   const { disableCourseTitle } = useActionDisabledState(cardId);
   return (
-    <h3>
+    <h4 className="h3">
       {disableCourseTitle ? (
         <span className="course-card-title" data-testid="CourseCardTitle">{courseName}</span>
       ) : (
@@ -33,7 +33,7 @@ export const CourseCardTitle = ({ cardId }) => {
           {courseName}
         </CourseLink>
       )}
-    </h3>
+    </h4>
   );
 };
 
