@@ -13,7 +13,7 @@ export const PathwaysList = ({
   pathways,
 }: PathwaysListProps) => (
   <>
-    <Stack direction="horizontal" gap={2} className="mb-3">
+    <Stack direction="horizontal" gap={2} className="dashboard-section-heading mb-3">
       <Icon className="text-info-900" src={FilterNone} />
       <h3 className="mb-0 text-gray-700">
         {categoryLabelPlural}
