@@ -8,6 +8,11 @@ jest.mock('./hooks', () => ({
   useIsCollapsed: jest.fn(),
 }));
 
+// The course badge in the card header takes its colors from the course data
+jest.mock('@src/hooks', () => ({
+  useCourseData: jest.fn(() => ({ course: {} })),
+}));
+
 const namesMockComponents = [
   'CourseCardBanners',
   'CourseCardImage',

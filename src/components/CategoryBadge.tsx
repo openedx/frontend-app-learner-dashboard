@@ -13,7 +13,6 @@ export const CategoryBadge = ({
   categoryTextColor,
 }: CategoryBadgeProps) => (
   <Badge
-    className="p-1.5"
     style={{
       backgroundColor: categoryBackgroundColor,
       color: categoryTextColor,

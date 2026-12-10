@@ -12,7 +12,6 @@ describe('CategoryBadge', () => {
       />,
     );
     const badge = screen.getByText('Tutorial');
-    expect(badge).toHaveClass('p-1.5');
     expect(badge).toHaveStyle({ backgroundColor: '#FCE4F3', color: '#9B1766' });
   });
 });
