@@ -112,3 +112,28 @@ describe('DashboardLayout', () => {
     });
   });
 });
+
+describe('DashboardLayout title', () => {
+  const renderWithTitle = (title) => render(
+    <MemoryRouter>
+      <IntlProvider locale="en">
+        <DashboardLayout title={title}>{children}</DashboardLayout>
+      </IntlProvider>
+    </MemoryRouter>,
+  );
+
+  it('renders the title above the row of the main and sidebar columns', () => {
+    renderWithTitle(<h2>Test title</h2>);
+    const title = screen.getByRole('heading', { name: 'Test title' });
+    const row = screen.getByText('test children').closest('.dashboard-row');
+    expect(row).not.toContainElement(title);
+    expect(title.closest('.main-column')).toBeInTheDocument();
+    // eslint-disable-next-line no-bitwise
+    expect(title.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('does not render a title row when there is no title', () => {
+    const { container } = renderWithTitle(undefined);
+    expect(container.querySelectorAll('.row')).toHaveLength(1);
+  });
+});
