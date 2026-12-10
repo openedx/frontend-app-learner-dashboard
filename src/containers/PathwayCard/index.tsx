@@ -13,9 +13,9 @@ export const PathwayCard = ({ pathway }: { pathway: PathwayData }) => {
   return (
     <Card className="p-2" orientation={orientation}>
       <Card.Section>
-        <h3 className="mb-1">
+        <h4 className="h3 mb-1">
           {pathway.pathway.content.displayName}
-        </h3>
+        </h4>
         {pathway.provider && (
           <span className="small text-gray-500">
             {pathway.provider.name}

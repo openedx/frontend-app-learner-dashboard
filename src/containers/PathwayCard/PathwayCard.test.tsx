@@ -48,6 +48,12 @@ describe('PathwayCard', () => {
     expect(screen.getByText('Test Provider')).toBeInTheDocument();
   });
 
+  it('renders the pathway title as a level 4 heading, below its category heading', () => {
+    renderComponent();
+    const heading = screen.getByRole('heading', { level: 4, name: 'Test Pathway' });
+    expect(heading).toHaveClass('h3');
+  });
+
   it('renders progress with completed and total item count', () => {
     renderComponent();
     expect(screen.getByText('2/6 complete')).toBeInTheDocument();

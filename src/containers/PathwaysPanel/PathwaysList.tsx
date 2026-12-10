@@ -13,11 +13,11 @@ export const PathwaysList = ({
   pathways,
 }: PathwaysListProps) => (
   <>
-    <Stack direction="horizontal" gap={2} className="h3 mb-3">
+    <Stack direction="horizontal" gap={2} className="mb-3">
       <Icon className="text-info-900" src={FilterNone} />
-      <span className="text-gray-700">
+      <h3 className="mb-0 text-gray-700">
         {categoryLabelPlural}
-      </span>
+      </h3>
     </Stack>
     <Stack gap={2}>
       {pathways.map((pathway) => (

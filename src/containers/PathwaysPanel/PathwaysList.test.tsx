@@ -32,9 +32,9 @@ describe('PathwaysList', () => {
     jest.clearAllMocks();
   });
 
-  it('renders the category label', () => {
+  it('renders the category label as a level 3 heading, like the "Courses" heading', () => {
     render(<PathwaysList categoryLabelPlural="Bootcamps" pathways={pathways} />);
-    expect(screen.getByText('Bootcamps')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Bootcamps' })).toBeInTheDocument();
   });
 
   it('renders a PathwayCard for each pathway', () => {
