@@ -5,11 +5,41 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+  z-index: var(--pgn-elevation-zindex-sticky);
+  background-color: var(--pgn-color-body-bg);
+
+  // While stuck, the divider and shadow span the whole viewport instead of
+  // only the main column. Paragon puts the shadow on the element itself, so
+  // it is moved to a pseudo-element that bleeds out to both sides.
+  &.pgn__sticky.pgn__sticky-top.pgn__sticky-shadow {
+    box-shadow: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -100vmax;
+      right: -100vmax;
+      z-index: -1;
+      background-color: var(--pgn-color-body-bg);
+      border-bottom: var(--pgn-size-border-width) solid var(--pgn-color-border);
+      box-shadow: var(--pgn-elevation-sticky-shadow-bottom);
+    }
+  }
 }
 
-.course-list-title {
-  font-size: var(--pgn-typography-font-size-h2-base);
-  margin: var(--pgn-spacing-spacer-3) 0;
+@media (--pgn-size-breakpoint-min-width-xl) {
+  // Next to the sidebar, the stuck heading grows over it so that Refine lines
+  // up with the sidebar's right edge: the row's width (100cqi, see
+  // .dashboard-row), less the two paddings.
+  .main-column .course-list-heading-container.pgn__sticky-shadow {
+    width: calc(
+      100cqi
+      - var(--dashboard-main-column-padding-x)
+      - var(--dashboard-sidebar-column-padding-end)
+    );
+  }
 }
 
 .course-list-loading {
@@ -22,21 +52,4 @@
 .course-filter-controls-container {
   text-align: right;
   align-self: center;
-}
-
-@media (--pgn-size-breakpoint-max-width-md) {
-  .course-list-heading-container {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-  }
-
-  .course-filter-controls-container {
-    text-align: left;
-    align-self: flex-start;
-  }
-
-  .course-list-title {
-    font-size: var(--pgn-typography-font-size-h3-base);
-    margin: var(--pgn-spacing-spacer-2) 0;
-  }
 }

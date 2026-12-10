@@ -6,6 +6,7 @@ import { usePathwaysByCategory } from '@src/hooks/usePathwayData';
 import PathwaysPanelSlot from '@src/slots/PathwaysPanelSlot';
 
 import hooks from './hooks';
+import messages from './messages';
 import Dashboard from '.';
 
 jest.mock('@src/data/context', () => ({
@@ -29,7 +30,7 @@ jest.mock('../../slots/DashboardModalSlot', () => jest.fn(() => <div>DashboardMo
 jest.mock('@src/containers/CoursesPanel', () => jest.fn(() => <div>CoursesPanel</div>));
 jest.mock('./LoadingView', () => jest.fn(() => <div>LoadingView</div>));
 jest.mock('@src/containers/SelectSessionModal', () => jest.fn(() => <div>SelectSessionModal</div>));
-jest.mock('./DashboardLayout', () => jest.fn(({ children }) => <div>DashboardLayout{children}</div>));
+jest.mock('./DashboardLayout', () => jest.fn(({ title, children }) => <div>DashboardLayout{title}{children}</div>));
 jest.mock('@src/slots/PathwaysPanelSlot', () => jest.fn(() => <div>PathwaysPanelSlot</div>));
 
 const pageTitle = 'test-page-title';
@@ -89,6 +90,11 @@ describe('Dashboard', () => {
         createWrapper({ initIsPending: false });
         expect(screen.getByText('PathwaysPanelSlot')).toBeInTheDocument();
         expect(PathwaysPanelSlot).toHaveBeenCalledWith({ pathwaysByCategory }, expect.anything());
+      });
+      it('should render dashboard title', () => {
+        createWrapper({ initIsPending: false });
+        const title = screen.getByRole('heading', { level: 2, name: messages.dashboardTitle.defaultMessage });
+        expect(title).toHaveClass('dashboard-title');
       });
     });
   });
