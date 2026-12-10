@@ -57,6 +57,12 @@ describe('CourseCardTitle', () => {
     expect(handleTitleClick).toHaveBeenCalled();
   });
 
+  it('renders the course name as a level 4 heading, below the level 3 "Courses" heading', () => {
+    render(<CourseCardTitle {...props} />);
+    const heading = screen.getByRole('heading', { level: 4, name: courseName });
+    expect(heading).toHaveClass('h3');
+  });
+
   it('links to the course home in this site when an app provides it', async () => {
     const courseId = 'course-v1:Test+101+2024';
     provideRoute(courseOutlineRole, 'learning/course/:courseId/home');

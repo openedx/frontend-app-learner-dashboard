@@ -36,40 +36,41 @@ describe('DashboardLayout', () => {
   });
 
   const testColumns = () => {
-    it('loads courseList and sidebar column layout with corresponding children', () => {
-      const courseChildren = screen.getByText('test children');
-      const courseListCol = courseChildren.parentElement;
-      const sidebarCol = courseListCol.nextSibling;
-      expect(courseListCol).toHaveClass('course-list-column');
+    it('loads the main and sidebar column layout with corresponding children', () => {
+      const mainChildren = screen.getByText('test children');
+      const mainCol = mainChildren.parentElement;
+      const sidebarCol = mainCol.nextSibling;
+      expect(mainCol).toHaveClass('main-column');
       expect(sidebarCol).toHaveClass('sidebar-column');
+      expect(mainCol.parentElement).toHaveClass('dashboard-row');
     });
     it('displays children in first column', () => {
-      const courseChildren = screen.getByText('test children');
-      const courseListCol = courseChildren.parentElement;
-      expect(courseChildren).toBeInTheDocument();
-      expect(courseListCol).toHaveClass('course-list-column');
+      const mainChildren = screen.getByText('test children');
+      const mainCol = mainChildren.parentElement;
+      expect(mainChildren).toBeInTheDocument();
+      expect(mainCol).toHaveClass('main-column');
     });
     it('displays WidgetSidebarSlot in second column', () => {
-      const courseListCol = screen.getByText('test children').parentElement;
-      const sidebarCol = courseListCol.nextSibling;
+      const mainCol = screen.getByText('test children').parentElement;
+      const sidebarCol = mainCol.nextSibling;
       expect(sidebarCol).toHaveClass('sidebar-column');
       // Slot renders its default children directly (no wrapper with slot id)
       expect(sidebarCol.children.length).toBeGreaterThan(0);
     });
   };
   const testSidebarLayout = ({ isCollapsed }) => {
-    it('displays withSidebar width for course list column', () => {
-      const courseListCol = screen.getByText('test children').parentElement;
-      expect(courseListCol).toHaveClass('col-xl-8');
-      const sidebarCol = courseListCol.nextSibling;
+    it('displays withSidebar width for the main column', () => {
+      const mainCol = screen.getByText('test children').parentElement;
+      expect(mainCol).toHaveClass('col-xl-8');
+      const sidebarCol = mainCol.nextSibling;
       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
     });
   };
   const testNoSidebarLayout = ({ isCollapsed }) => {
-    it('displays noSidebar width for course list column', () => {
-      const courseListCol = screen.getByText('test children').parentElement;
-      expect(courseListCol).toHaveClass('col-xl-12');
-      const sidebarCol = courseListCol.nextSibling;
+    it('displays noSidebar width for the main column', () => {
+      const mainCol = screen.getByText('test children').parentElement;
+      expect(mainCol).toHaveClass('col-xl-12');
+      const sidebarCol = mainCol.nextSibling;
       expect(sidebarCol).toHaveClass('sidebar-column', !isCollapsed && 'not-collapsed');
     });
   };
@@ -109,5 +110,30 @@ describe('DashboardLayout', () => {
       testColumns();
       testNoSidebarLayout({ isCollapsed: false });
     });
+  });
+});
+
+describe('DashboardLayout title', () => {
+  const renderWithTitle = (title) => render(
+    <MemoryRouter>
+      <IntlProvider locale="en">
+        <DashboardLayout title={title}>{children}</DashboardLayout>
+      </IntlProvider>
+    </MemoryRouter>,
+  );
+
+  it('renders the title above the row of the main and sidebar columns', () => {
+    renderWithTitle(<h2>Test title</h2>);
+    const title = screen.getByRole('heading', { name: 'Test title' });
+    const row = screen.getByText('test children').closest('.dashboard-row');
+    expect(row).not.toContainElement(title);
+    expect(title.closest('.main-column')).toBeInTheDocument();
+    // eslint-disable-next-line no-bitwise
+    expect(title.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('does not render a title row when there is no title', () => {
+    const { container } = renderWithTitle(undefined);
+    expect(container.querySelectorAll('.row')).toHaveLength(1);
   });
 });
