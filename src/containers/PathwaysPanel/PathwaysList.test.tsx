@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 
 import { PathwayCard } from '@src/containers/PathwayCard';
-import { PathwayData } from '@src/hooks/usePathwayData';
+import { PathwayData } from '@src/data/services/lms/types';
 import { PathwaysList } from './PathwaysList';
 
 jest.mock('@src/containers/PathwayCard', () => ({

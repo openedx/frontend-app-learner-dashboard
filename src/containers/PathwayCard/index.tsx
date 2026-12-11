@@ -3,7 +3,7 @@ import { FormattedMessage } from '@openedx/frontend-base';
 import { Card, Icon, Stack } from '@openedx/paragon';
 import { FormatListBulleted } from '@openedx/paragon/icons';
 import { useIsCollapsed } from '@src/containers/CourseCard/hooks';
-import { PathwayData } from '@src/hooks/usePathwayData';
+import { PathwayData } from '@src/data/services/lms/types';
 import messages from './messages';
 import { CategoryBadge } from '@src/components/CategoryBadge';
 

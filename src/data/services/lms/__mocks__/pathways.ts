@@ -1,4 +1,4 @@
-import type { PathwayData, PathwaysInCategoryData } from '@src/hooks/usePathwayData';
+import type { PathwayData, PathwaysInCategoryData } from '../types';
 
 export const dataEngineering: PathwayData = {
   pathway: {

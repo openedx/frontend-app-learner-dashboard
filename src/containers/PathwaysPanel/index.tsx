@@ -1,4 +1,4 @@
-import { PathwaysInCategoryData } from '@src/hooks/usePathwayData';
+import { PathwaysInCategoryData } from '@src/data/services/lms/types';
 import { PathwaysList } from './PathwaysList';
 
 export interface PathwaysPanelProps {

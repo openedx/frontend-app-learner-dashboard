@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 
-import { PathwayData } from '@src/hooks/usePathwayData';
+import { PathwayData } from '@src/data/services/lms/types';
 import { PathwaysPanel } from '.';
 
 jest.mock('./PathwaysList', () => ({

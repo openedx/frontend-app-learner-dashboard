@@ -1,5 +1,5 @@
 import { Icon, Stack } from '@openedx/paragon';
-import { PathwayData } from '@src/hooks/usePathwayData';
+import { PathwayData } from '@src/data/services/lms/types';
 import { PathwayCard } from '@src/containers/PathwayCard';
 import { FilterNone } from '@openedx/paragon/icons';
 
