@@ -3,11 +3,23 @@ import StrictDict from './StrictDict';
 
 const cardId = (val) => `card-${val}`;
 
+// TODO: the backend does not send the colors of the course category badge yet. Until it does,
+// these defaults stand in for them, the same way the pathway categories get theirs.
+// Colors sent by the backend take precedence.
+export const courseCategoryDefaults = {
+  categoryBackgroundColor: '#E1DDDB',
+  categoryTextColor: '#1B2C21',
+};
+
 const transformCourseData = (courses) => {
   const now = Date.now();
   return courses.reduce(
     (obj, curr, index) => {
-      const out = { ...curr, cardId: cardId(index) };
+      const out = {
+        ...curr,
+        course: { ...courseCategoryDefaults, ...curr.course },
+        cardId: cardId(index),
+      };
       if (out.enrollment?.lastEnrolled === null) {
         out.enrollment.lastEnrolled = now;
       }
