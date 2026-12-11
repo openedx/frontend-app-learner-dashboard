@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { IntlProvider } from '@openedx/frontend-base';
 
 import { useCourseData } from '@src/hooks';
-import messages from '../messages';
+import messages from '@src/containers/CourseCard/messages';
 import { CourseHeaderActions } from './CourseHeaderActions';
 
 jest.mock('./CourseCardMenu', () => jest.fn(() => <div>CourseCardMenu</div>));

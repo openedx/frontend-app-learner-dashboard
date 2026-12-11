@@ -3,8 +3,9 @@ import { Stack } from '@openedx/paragon';
 
 import { CategoryBadge } from '@src/components/CategoryBadge';
 import { useCourseData } from '@src/hooks';
+import messages from '@src/containers/CourseCard/messages';
+
 import CourseCardMenu from './CourseCardMenu';
-import messages from '../messages';
 
 export const CourseHeaderActions = ({ cardId }: { cardId: string }) => {
   const course = useCourseData(cardId)?.course;

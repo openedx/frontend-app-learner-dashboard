@@ -1,6 +1,6 @@
 import { Slot } from '@openedx/frontend-base';
 
-import { PathwaysPanel, PathwaysPanelProps } from '../../containers/PathwaysPanel';
+import { PathwaysPanel, PathwaysPanelProps } from '@src/containers/PathwaysPanel';
 
 export const PathwaysPanelSlot = ({ pathwaysByCategory }: PathwaysPanelProps) => (
   <Slot

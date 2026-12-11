@@ -1,6 +1,6 @@
 import { Icon, Stack } from '@openedx/paragon';
 import { PathwayData } from '@src/hooks/usePathwayData';
-import { PathwayCard } from '../PathwayCard';
+import { PathwayCard } from '@src/containers/PathwayCard';
 import { FilterNone } from '@openedx/paragon/icons';
 
 export interface PathwaysListProps {
