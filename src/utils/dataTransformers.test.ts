@@ -1,5 +1,6 @@
 import { FilterKeys, SortKeys, ListPageSize } from '@src/data/constants/app';
 import {
+  courseCategoryDefaults,
   getVisibleList,
   getTransformedCourseDataList,
   getTransformedCourseDataObject,
@@ -166,6 +167,26 @@ describe('dataTransformers', () => {
         course: { courseName: 'Test Course' },
         cardId: 'card-0',
       });
+    });
+
+    it('should add the default course category colors to every course', () => {
+      const result = getTransformedCourseDataObject(mockCourses);
+
+      Object.values(result).forEach((transformedCourse: any) => {
+        expect(transformedCourse.course).toMatchObject(courseCategoryDefaults);
+      });
+    });
+
+    it('should keep the course category colors sent by the backend', () => {
+      const backendColors = {
+        categoryBackgroundColor: '#000000',
+        categoryTextColor: '#FFFFFF',
+      };
+      const result = getTransformedCourseDataObject([
+        { course: { courseName: 'Test Course', ...backendColors } },
+      ]);
+
+      expect(result['card-0'].course).toEqual({ courseName: 'Test Course', ...backendColors });
     });
 
     it('should generate sequential cardId for multiple courses', () => {
