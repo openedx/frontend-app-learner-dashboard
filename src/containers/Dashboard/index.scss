@@ -1,17 +1,60 @@
 @use "@openedx/paragon/styles/css/core/custom-media-breakpoints.css";
 
-.course-list-column {
-  padding: 0 var(--pgn-spacing-spacer-4);
+#learnerdashboardroot {
+  // The sticky courses heading draws its divider and shadow beyond the
+  // viewport edges; clip (unlike hidden) keeps position: sticky working.
+  overflow-x: clip;
+}
+
+#dashboard-content {
+  // Shared with CoursesPanel, which lines the stuck heading up with the sidebar
+  --dashboard-main-column-padding-x: var(--pgn-spacing-spacer-4);
+  --dashboard-sidebar-column-padding-end: var(--pgn-spacing-spacer-3);
+  // Height of the section headings of the main column ("Courses" and each pathway
+  // category): the small "Refine" button of the courses heading plus its vertical
+  // padding. Every section heading uses it, so the sidebar lines up with the first
+  // card no matter which section comes first.
+  --dashboard-section-heading-height: calc(
+    var(--pgn-typography-btn-font-size-sm) * var(--pgn-typography-btn-line-height-sm)
+    + 2 * var(--pgn-spacing-btn-padding-y-sm)
+    + 2 * var(--pgn-size-border-width)
+    + 2 * var(--pgn-spacing-spacer-2)
+  );
+}
+
+@media (--pgn-size-breakpoint-min-width-xl) {
+  // The row that holds both columns is a query container, so 100cqi is its
+  // width. CoursesPanel uses it to line the stuck heading up with the sidebar.
+  .dashboard-row {
+    container-type: inline-size;
+  }
+}
+
+.main-column {
+  padding: 0 var(--dashboard-main-column-padding-x);
+}
+
+.dashboard-section-heading {
+  min-height: var(--dashboard-section-heading-height);
+}
+
+.dashboard-title {
+  font-size: var(--pgn-typography-font-size-h2-base);
+  margin: var(--pgn-spacing-spacer-3) 0;
 }
 
 .sidebar-column {
-  padding: 0 var(--pgn-spacing-spacer-3) 0 var(--pgn-spacing-spacer-1);
+  padding: 0 var(--dashboard-sidebar-column-padding-end) 0 var(--pgn-spacing-spacer-1);
 
   &.not-collapsed {
     padding-top: var(--pgn-spacing-spacer-2);
 
     & >:first-child {
-      margin-top: var(--pgn-spacing-spacer-5-5);
+      margin-top: calc(
+        var(--dashboard-section-heading-height)
+        + var(--pgn-spacing-spacer-3)
+        - var(--pgn-spacing-spacer-2)
+      );
     }
   }
 }
@@ -25,5 +68,12 @@
     [dir=rtl] & {
       padding: 0 var(--pgn-spacing-spacer-3);
     }
+  }
+}
+
+@media (--pgn-size-breakpoint-max-width-md) {
+  .dashboard-title {
+    font-size: var(--pgn-typography-font-size-h3-base);
+    margin: var(--pgn-spacing-spacer-2) 0;
   }
 }
