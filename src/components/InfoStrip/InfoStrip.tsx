@@ -31,7 +31,7 @@ export const InfoStrip = ({ label, items, getMoreItemsLabel }: InfoStripProps) =
 
   return (
     <div className="info-strip d-flex align-items-center w-100 bg-dark-100 px-1.5 x-small">
-      <div className="text-gray-500 flex-shrink-0 ml-2 mr-1">
+      <div className="text-gray-600 flex-shrink-0 ml-2 mr-1">
         {label}
       </div>
       <div ref={containerRef} className="info-strip-container d-flex align-items-center py-1.5">

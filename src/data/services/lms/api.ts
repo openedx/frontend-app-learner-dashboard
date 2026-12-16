@@ -3,9 +3,7 @@ import { apiKeys, enableEmailsAction, unenrollmentAction } from '@src/data/servi
 import urls from '@src/data/services/lms/urls';
 import { stringifyUrl } from '@src/data/services/lms/utils';
 import eventNames from '@src/tracking/constants';
-import type { PathwayData, PathwaysInCategoryData } from './types';
-
-type PathwaysByCourse = Record<string, PathwayData[]>;
+import type { PathwaysByCourse, PathwaysInCategoryData } from './types';
 
 const initializeList = async (user) => {
   const { data } = await getAuthenticatedHttpClient().get(
