@@ -26,7 +26,7 @@ export const CourseCardPathways = ({ cardId }: { cardId: string }) => {
       label={(
         <Stack direction="horizontal" gap={1}>
           <FormattedMessage {...messages.includedIn} />
-          <Icon className="text-info-900" src={FilterNone} />
+          <Icon className="text-info-900" src={FilterNone} size="xs" />
         </Stack>
       )}
       items={items}

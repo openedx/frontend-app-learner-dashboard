@@ -1,14 +1,9 @@
 .info-strip {
-  min-height: 3.5rem;
-
   .info-strip-container {
     position: relative;
     flex: 1;
     min-width: 0;
     overflow: hidden;
-    // The vertical space of the strip. It is inside the container, which hides its overflow,
-    // so that the focus ring of the "+N" trigger, drawn around the button, is not cut.
-    padding-block: 0.5rem;
   }
 
   .info-strip-label {
@@ -33,8 +28,6 @@
   }
 
   .info-strip-trigger {
-    padding: 0.125rem 0.5rem;
-
     .badge {
       display: inline-flex;
       align-items: center;

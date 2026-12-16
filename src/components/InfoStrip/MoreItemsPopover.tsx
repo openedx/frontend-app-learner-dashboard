@@ -26,7 +26,7 @@ export const MoreItemsPopover = ({ items, label }: MoreItemsPopoverProps) => {
           size="sm"
           iconAfter={ArrowDropDown}
           // Keeps the pressed look while the popup is open
-          className={classNames('info-strip-trigger', { active: isOpen })}
+          className={classNames('info-strip-trigger py-0 px-1', { active: isOpen })}
           aria-label={label}
           aria-expanded={isOpen}
           onClick={open}
@@ -42,7 +42,7 @@ export const MoreItemsPopover = ({ items, label }: MoreItemsPopoverProps) => {
         // The strip hides its overflow, so the popup is rendered outside of it
         withPortal
       >
-        <div className="bg-white px-4 py-3 rounded shadow small">
+        <div className="bg-white px-4 py-3 rounded shadow x-small">
           <ul className="mb-0 pl-3">
             {items.map((item) => (
               <li key={item.id}>{item.label}</li>
