@@ -51,8 +51,8 @@ export const ConfirmEmailBanner = () => {
           </ModalDialog.Hero>
         )}
         footerNode={(
-          <Button className="mx-auto my-3" variant="danger" onClick={userConfirmEmailButtonClick}>
-            {formatMessage(messages.verifiedConfirmEmailButton)}
+          <Button className="mx-auto my-3" variant="tertiary" onClick={userConfirmEmailButtonClick}>
+            {formatMessage(messages.confirmEmailModalCloseButton)}
           </Button>
         )}
       >

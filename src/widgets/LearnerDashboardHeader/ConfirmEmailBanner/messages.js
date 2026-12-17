@@ -11,10 +11,10 @@ const messages = defineMessages({
     description: 'Text for reminding user to confirm email',
     defaultMessage: 'Remember to confirm your email so that you can keep learning! {confirmNowButton}.',
   },
-  verifiedConfirmEmailButton: {
-    id: 'leanerDashboard.verifiedConfirmEmailButton',
-    description: 'Button for verified confirming email',
-    defaultMessage: 'I\'ve confirmed my email',
+  confirmEmailModalCloseButton: {
+    id: 'leanerDashboard.confirmEmailModalCloseButton',
+    description: 'Button that closes the confirm email modal',
+    defaultMessage: 'Close',
   },
   confirmEmailModalHeader: {
     id: 'leanerDashboard.confirmEmailModalHeader',
@@ -22,9 +22,9 @@ const messages = defineMessages({
     defaultMessage: 'Confirm your email',
   },
   confirmEmailModalBody: {
-    id: 'leanerDashboard.confirmEmailModalBody',
-    description: 'text hint for confirming email modal',
-    defaultMessage: 'We\'ve sent you an email to verify your account. Please check your inbox and click on the big red button to confirm and keep learning.',
+    id: 'leanerDashboard.confirmEmailModalLinkHint',
+    description: 'Text in the confirm email modal: confirm through the link in the email',
+    defaultMessage: 'We\'ve sent you an email to verify your account. Please click the link in the email to confirm. If you can\'t find it, check your spam folder.',
   },
   confirmEmailImageAlt: {
     id: 'leanerDashboard.confirmEmailImageAlt',
