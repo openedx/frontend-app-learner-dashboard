@@ -19,6 +19,9 @@ export interface PathwayData {
   };
 }
 
+// The pathways in which the learner is enrolled for each course, by course ID
+export type PathwaysByCourse = Record<string, PathwayData[]>;
+
 export interface PathwaysInCategoryData {
   pathways: PathwayData[];
 }
