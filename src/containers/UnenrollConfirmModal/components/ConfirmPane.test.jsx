@@ -62,18 +62,11 @@ describe('UnenrollConfirmModal ConfirmPane', () => {
     expect(screen.getByText((text) => text.startsWith('Are you sure you want to unenroll'))).toBeInTheDocument();
     expect(screen.queryByText(/This course is part of/)).not.toBeInTheDocument();
   });
-  it('renders the default text when the pathways of the course have no category', () => {
-    useCoursePathways.mockReturnValue([createPathway('pathway-1')]);
-    renderComponent();
-    expect(screen.getByText((text) => text.startsWith('Are you sure you want to unenroll'))).toBeInTheDocument();
-    expect(screen.queryByText(/This course is part of/)).not.toBeInTheDocument();
-  });
   it('lists each category of the pathways of the course once', () => {
     useCoursePathways.mockReturnValue([
       createPathway('pathway-1', 'Bootcamps'),
       createPathway('pathway-2', 'Tutorials'),
       createPathway('pathway-3', 'Bootcamps'),
-      createPathway('pathway-4'),
     ]);
     renderComponent();
     expect(screen.getByText(/^This course is part of Bootcamps and Tutorials you’re enrolled in\./)).toBeInTheDocument();

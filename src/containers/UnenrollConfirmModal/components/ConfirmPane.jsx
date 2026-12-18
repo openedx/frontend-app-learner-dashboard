@@ -21,7 +21,7 @@ export const ConfirmPane = ({
   const pathways = useCoursePathways(cardId);
   // A course can be part of several pathways of the same category, so each category is listed once
   const categoryLabels = [...new Set(
-    pathways.map(({ pathway }) => pathway.categoryLabelPlural).filter(Boolean),
+    pathways.map(({ pathway }) => pathway.categoryLabelPlural),
   )];
   const courseName = courseData?.course?.courseName || '';
   const courseTitle = <span className="font-italic">“{courseName}”</span>;
