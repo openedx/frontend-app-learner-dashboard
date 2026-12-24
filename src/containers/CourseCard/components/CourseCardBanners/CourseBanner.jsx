@@ -25,11 +25,9 @@ export const CourseBanner = ({ cardId }) => {
 
   const { hasUnmetPrerequisites, isStaff, isTooEarly } = coursewareAccess;
 
-  if (isVerified) { return null; }
-
   return (
     <>
-      {isAuditAccessExpired
+      {!isVerified && isAuditAccessExpired
         && (
           <Banner>
             {formatMessage(messages.auditAccessExpired)}
@@ -40,7 +38,7 @@ export const CourseBanner = ({ cardId }) => {
           </Banner>
         )}
 
-      {(!isStaff && isTooEarly && courseRun.startDate) && (
+      {(!isVerified && !isStaff && isTooEarly && courseRun.startDate) && (
         <Banner>
           {formatMessage(messages.courseHasNotStarted, {
             startDate: formatDate(courseRun.startDate),

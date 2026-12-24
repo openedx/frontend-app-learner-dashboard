@@ -35,6 +35,7 @@ describe('useActionDisabledState', () => {
       canChange,
       hasSessions,
       hasAccess,
+      coursewareAccess,
       isAudit,
       isAuditAccessExpired,
       resumeUrl,
@@ -49,8 +50,9 @@ describe('useActionDisabledState', () => {
         isAuditAccessExpired,
         coursewareAccess: {
           isStaff: false,
-          hasUnmetPrereqs: !hasAccess,
+          hasUnmetPrerequisites: !hasAccess,
           isTooEarly: !hasAccess,
+          ...coursewareAccess,
         },
       },
       entitlement: isEntitlement ? {
@@ -72,6 +74,27 @@ describe('useActionDisabledState', () => {
   });
 
   const runHook = () => hooks.useActionDisabledState(cardId);
+  describe('unmet prerequisites', () => {
+    const unmetPrerequisites = { hasUnmetPrerequisites: true, isTooEarly: false };
+    it('disables the course actions for learners', () => {
+      mockHooksData({ hasAccess: true, coursewareAccess: unmetPrerequisites });
+      expect(runHook()).toEqual(expect.objectContaining({
+        disableBeginCourse: true,
+        disableResumeCourse: true,
+        disableViewCourse: true,
+        disableCourseTitle: true,
+      }));
+    });
+    it('keeps the course actions enabled for staff', () => {
+      mockHooksData({ hasAccess: true, coursewareAccess: { ...unmetPrerequisites, isStaff: true } });
+      expect(runHook()).toEqual(expect.objectContaining({
+        disableBeginCourse: false,
+        disableResumeCourse: false,
+        disableViewCourse: false,
+        disableCourseTitle: false,
+      }));
+    });
+  });
   describe('disableBeginCourse', () => {
     const testDisabled = (data, expected) => {
       mockHooksData(data);

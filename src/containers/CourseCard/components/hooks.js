@@ -7,8 +7,8 @@ export const useActionDisabledState = (cardId) => {
   const {
     isAudit, isAuditAccessExpired,
   } = courseData.enrollment || {};
-  const { isStaff, hasUnmetPrereqs, isTooEarly } = courseData.enrollment?.coursewareAccess || {};
-  const hasAccess = isStaff || !(hasUnmetPrereqs || isTooEarly);
+  const { isStaff, hasUnmetPrerequisites, isTooEarly } = courseData.enrollment?.coursewareAccess || {};
+  const hasAccess = isStaff || !(hasUnmetPrerequisites || isTooEarly);
   const {
     isEntitlement, isFulfilled, canChange, hasSessions,
   } = useEntitlementInfo(courseData);
