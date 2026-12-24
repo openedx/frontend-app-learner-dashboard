@@ -54,8 +54,10 @@ describe('CourseBanner', () => {
     renderCourseBanner();
     expect(useCourseData).toHaveBeenCalledWith(cardId);
   });
-  it('no display if learner is verified', () => {
-    renderCourseBanner({ enrollment: { isVerified: true } });
+  it('does not display the audit and start date banners if learner is verified', () => {
+    renderCourseBanner({
+      enrollment: { isVerified: true, isAuditAccessExpired: true, coursewareAccess: { isTooEarly: true } },
+    });
     expect(screen.queryByRole('alert')).toBeNull();
   });
   it('should use default values when enrollment data is undefined', () => {
@@ -80,6 +82,10 @@ describe('CourseBanner', () => {
       renderCourseBanner({ enrollment: { coursewareAccess: { hasUnmetPrerequisites: true } } });
       const preReqText = screen.getByText(formatMessage(messages.prerequisitesNotMet));
       expect(preReqText).toBeInTheDocument();
+    });
+    it('should display the message to verified learners too', () => {
+      renderCourseBanner({ enrollment: { isVerified: true, coursewareAccess: { hasUnmetPrerequisites: true } } });
+      expect(screen.getByText(formatMessage(messages.prerequisitesNotMet))).toBeInTheDocument();
     });
   });
   describe('too early', () => {
