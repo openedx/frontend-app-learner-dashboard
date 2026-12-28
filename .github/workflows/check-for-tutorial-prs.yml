@@ -1,0 +1,43 @@
+# The "First Open edX Pull Request" quickstart has contributors add a welcome
+# message to src/containers/Dashboard/index.jsx and open a practice PR:
+# https://docs.openedx.org/en/latest/developers/quickstarts/first_openedx_pr.html#exercise-update-the-learner-dashboard
+#
+# When a new PR changes only that file, comment to congratulate its author and
+# to tell people watching community PRs that it doesn't need their review.
+# CODEOWNERS asks Axim on-call to review and close it.
+#
+# Tutorial PRs come from forks, and a pull_request workflow can't comment on
+# those, so this uses pull_request_target. It must never check out or run the
+# PR's code.
+
+name: Check for Tutorial PR
+
+on:
+  pull_request_target:
+    types: [opened]
+    paths:
+      - "src/containers/Dashboard/index.jsx"
+
+permissions:
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    name: provide helpful bot comment
+    steps:
+      - name: Comment if the PR only changes the tutorial file
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
+        run: |
+          if [ "$CHANGED_FILES" != "1" ]; then
+            echo "This PR changes other files too, so it isn't a tutorial PR."
+            exit 0
+          fi
+          gh pr comment "$PR_URL" --body-file - <<'MESSAGE'
+          Thank you for your pull request! Congratulations on completing the Open edX tutorial! A team member will be by to take a look shortly.
+          To those watching community pull requests: No need to worry about this one, an Axim team member will be taking care of it.
+          For this PR's author: If this is a PR that is NOT coming from the Open edX tutorial, please comment and let us know to disregard this message.
+          MESSAGE

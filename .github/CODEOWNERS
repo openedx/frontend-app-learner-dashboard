@@ -1,0 +1,3 @@
+# Ping Axim On-call if someone uses the QuickStart
+# https://docs.openedx.org/en/latest/developers/quickstarts/first_openedx_pr.html
+src/containers/Dashboard/index.jsx                                   @openedx/axim-oncall
