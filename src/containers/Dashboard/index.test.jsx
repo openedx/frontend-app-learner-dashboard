@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from '@openedx/frontend-base';
 import { useSelectSessionModal } from '@src/data/context';
 import { useInitializeLearnerHome } from '@src/data/hooks';
@@ -40,12 +40,20 @@ describe('Dashboard', () => {
   const createWrapper = (props = {}) => {
     const {
       hasCourses = true,
+      hasData = true,
       initIsPending = true,
+      initIsError = false,
+      refetch = jest.fn(),
       showSelectSessionModal = true,
     } = props;
     hooks.useDashboardMessages.mockReturnValue({ pageTitle });
     usePathwaysByCategory.mockReturnValue(pathwaysByCategory);
-    const dataMocked = { data: hasCourses ? { courses: [1, 2] } : { courses: [] }, isPending: initIsPending };
+    const dataMocked = {
+      data: hasData ? { courses: hasCourses ? [1, 2] : [] } : null,
+      isPending: initIsPending,
+      isError: initIsError,
+      refetch,
+    };
     useInitializeLearnerHome.mockReturnValue(dataMocked);
     useSelectSessionModal.mockReturnValue({ selectSessionModal: showSelectSessionModal ? { cardId: 1 } : null });
     return render(<IntlProvider locale="en"><Dashboard /></IntlProvider>);
@@ -74,6 +82,31 @@ describe('Dashboard', () => {
         createWrapper({ initIsPending: true });
         const loadingView = screen.getByText('LoadingView');
         expect(loadingView).toBeInTheDocument();
+      });
+    });
+    describe('init request failed', () => {
+      it('should show an error instead of the empty course list', () => {
+        createWrapper({ initIsPending: false, initIsError: true, hasData: false });
+        expect(screen.getByText(messages.dashboardErrorTitle.defaultMessage)).toBeInTheDocument();
+        expect(screen.getByText(messages.dashboardErrorMessage.defaultMessage)).toBeInTheDocument();
+        expect(screen.queryByText('CoursesPanel')).not.toBeInTheDocument();
+        expect(screen.queryByText('DashboardLayout')).not.toBeInTheDocument();
+        expect(screen.queryByText('DashboardModalSlot')).not.toBeInTheDocument();
+      });
+      it('should retry the init request when the retry button is clicked', () => {
+        const refetch = jest.fn();
+        createWrapper({
+          initIsPending: false, initIsError: true, hasData: false, refetch,
+        });
+        fireEvent.click(screen.getByRole('button', { name: messages.dashboardErrorRetry.defaultMessage }));
+        expect(refetch).toHaveBeenCalledTimes(1);
+      });
+      it('should keep showing courses when an error leaves data to fall back on', () => {
+        // e.g. a failed masquerade request falling back to cached data, or a
+        // failed background refetch: isError is true but data is present.
+        createWrapper({ initIsPending: false, initIsError: true });
+        expect(screen.getByText('CoursesPanel')).toBeInTheDocument();
+        expect(screen.queryByText(messages.dashboardErrorTitle.defaultMessage)).not.toBeInTheDocument();
       });
     });
     describe('courses loaded', () => {
