@@ -3,6 +3,7 @@ import { FormattedMessage, useIntl } from '@openedx/frontend-base';
 import { Icon, Stack } from '@openedx/paragon';
 import { FilterNone } from '@openedx/paragon/icons';
 
+import { CategoryBadge } from '@src/components/CategoryBadge';
 import { InfoStrip } from '@src/components/InfoStrip/InfoStrip';
 import { useCoursePathways } from '@src/hooks/usePathwayData';
 
@@ -13,8 +14,14 @@ export const CourseCardPathways = ({ cardId }: { cardId: string }) => {
   const pathways = useCoursePathways(cardId);
   const items = useMemo(() => pathways.map(({ pathway }) => ({
     id: pathway.id,
-    // The label uses the same text color as its category badge
-    label: <span style={{ color: pathway.categoryTextColor }}>{pathway.content.displayName}</span>,
+    // Render the paired background alongside the text color so light text stays readable on strip and popover surfaces
+    label: (
+      <CategoryBadge
+        categoryLabel={pathway.content.displayName}
+        categoryBackgroundColor={pathway.categoryBackgroundColor}
+        categoryTextColor={pathway.categoryTextColor}
+      />
+    ),
   })), [pathways]);
 
   if (!pathways.length) {

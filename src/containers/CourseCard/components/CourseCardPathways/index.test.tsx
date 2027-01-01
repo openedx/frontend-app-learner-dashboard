@@ -17,7 +17,12 @@ jest.mock('@src/components/InfoStrip/InfoStrip', () => ({
 const mockUseCoursePathways = useCoursePathways as jest.MockedFunction<typeof useCoursePathways>;
 const mockInfoStrip = InfoStrip as jest.MockedFunction<typeof InfoStrip>;
 
-const buildPathway = (id: string, displayName: string, categoryTextColor: string): PathwayData => ({
+const buildPathway = (
+  id: string,
+  displayName: string,
+  categoryTextColor: string,
+  categoryBackgroundColor = '#FCE4F3',
+): PathwayData => ({
   pathway: {
     id,
     content: { displayName },
@@ -25,14 +30,15 @@ const buildPathway = (id: string, displayName: string, categoryTextColor: string
     category: 'tutorial',
     categoryLabel: 'Tutorial',
     categoryLabelPlural: 'Tutorials',
-    categoryBackgroundColor: '#FCE4F3',
+    categoryBackgroundColor,
     categoryTextColor,
   },
 });
 
 const pathways = [
-  buildPathway('pathway-1', 'Data Engineering Fundamentals', '#00486F'),
-  buildPathway('pathway-2', 'Introduction to Machine Learning', '#9B1766'),
+  buildPathway('pathway-1', 'Data Engineering Fundamentals', '#00486F', '#DCEBF7'),
+  buildPathway('pathway-2', 'Introduction to Machine Learning', '#9B1766', '#FCE4F3'),
+  buildPathway('pathway-3', 'Cloud Architecture Basics', '#ffffff', '#000cb0'),
 ];
 
 const renderComponent = () => render(
@@ -68,14 +74,24 @@ describe('CourseCardPathways', () => {
     expect(screen.getByText('Included in')).toBeInTheDocument();
   });
 
-  it('passes one item per pathway, colored with its category text color', () => {
+  it('passes one item per pathway, colored with its paired category text and background colors', () => {
     renderComponent();
     const { items } = getProps();
-    expect(items.map(({ id }) => id)).toEqual(['pathway-1', 'pathway-2']);
+    expect(items.map(({ id }) => id)).toEqual(['pathway-1', 'pathway-2', 'pathway-3']);
 
     render(<>{items.map(({ id, label }) => <div key={id}>{label}</div>)}</>);
-    expect(screen.getByText('Data Engineering Fundamentals')).toHaveStyle({ color: '#00486F' });
-    expect(screen.getByText('Introduction to Machine Learning')).toHaveStyle({ color: '#9B1766' });
+    expect(screen.getByText('Data Engineering Fundamentals')).toHaveStyle({
+      color: '#00486F',
+      backgroundColor: '#DCEBF7',
+    });
+    expect(screen.getByText('Introduction to Machine Learning')).toHaveStyle({
+      color: '#9B1766',
+      backgroundColor: '#FCE4F3',
+    });
+    expect(screen.getByText('Cloud Architecture Basics')).toHaveStyle({
+      color: '#ffffff',
+      backgroundColor: '#000cb0',
+    });
   });
 
   it('builds the accessible label of the "+N" trigger', () => {
