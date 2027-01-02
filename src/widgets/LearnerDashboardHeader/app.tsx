@@ -2,6 +2,7 @@ import { App, LinkMenuItem, WidgetOperationTypes, getAppConfig, helpButtonSlotOp
 
 import { appId, dashboardRole } from '../../constants';
 
+import AccountActivationBanner from './AccountActivationBanner';
 import ConfirmEmailBanner from './ConfirmEmailBanner';
 import MasqueradeBar from './MasqueradeBar';
 import MyLearningLink from './MyLearningLink';
@@ -12,6 +13,15 @@ import OrderHistoryLinkMenuItem from './OrderHistoryLinkMenuItem';
 const app: App = {
   appId: 'org.openedx.frontend.app.learnerDashboard.header',
   slots: [
+    {
+      slotId: 'org.openedx.frontend.slot.header.main.v1',
+      id: 'org.openedx.frontend.widget.learnerDashboard.headerAccountActivation.v1',
+      op: WidgetOperationTypes.PREPEND,
+      component: AccountActivationBanner,
+      condition: {
+        active: [dashboardRole]
+      }
+    },
     {
       slotId: 'org.openedx.frontend.slot.header.main.v1',
       id: 'org.openedx.frontend.widget.learnerDashboard.headerConfirmEmail.v1',
